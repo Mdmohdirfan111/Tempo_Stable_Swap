@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tempo Stable Swap | 1:1 USD Swap</title>
+    
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="gradient-bg">
+        <div class="gradient-1"></div>
+        <div class="gradient-2"></div>
+        <div class="gradient-3"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <div class="logo">
+                    <span class="logo-icon">⚡</span>
+                    <span class="logo-text">Tempo<span class="logo-highlight">Swap</span></span>
+                </div>
+                <div class="gm-section">
+                    <button class="gm-button" id="gmButton" onclick="sendGM()">
+                        <span class="gm-icon">🌅</span>
+                        <span class="gm-text">GM Tempo</span>
+                    </button>
+                    <div class="gm-timer" id="gmTimer">24:00:00</div>
+                </div>
+            </div>
+            
+            <div class="nav-right">
+                <div class="social-links">
+                    <a href="https://docs.tempo.xyz/quickstart/faucet" target="_blank" class="social-link faucet">
+                        <i class="fa-solid fa-faucet"></i>
+                        <span>Faucet</span>
+                    </a>
+                    <a href="https://x.com/tempo" target="_blank" class="social-link">
+                        <i class="fa-brands fa-x-twitter"></i>
+                    </a>
+                    <a href="https://x.com/Irrfan_eth" target="_blank" class="social-link">
+                        <i class="fa-brands fa-x-twitter"></i>
+                        <span>Irfan</span>
+                    </a>
+                </div>
+                <button class="connect-wallet" id="connectWallet" onclick="connectWallet()">
+                    🔌 Connect Wallet
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Hero Section -->
+            <div class="hero-section">
+                <h1 class="hero-title">
+                    Stable <span class="gradient-text">1:1</span> Swaps
+                </h1>
+                <p class="hero-subtitle">
+                    Swap between pathUSD, AlphaUSD, BetaUSD & ThetaUSD with <span class="highlight">0.01% fee</span>
+                </p>
+            </div>
+
+            <!-- Swap Card -->
+            <div class="swap-card">
+                <!-- Token Balances -->
+                <div class="balances-grid">
+                    <div class="balance-item">
+                        <span class="balance-icon">💵</span>
+                        <span class="balance-label">pathUSD</span>
+                        <span class="balance-value" id="balance-pathUSD">0.0000</span>
+                    </div>
+                    <div class="balance-item">
+                        <span class="balance-icon">🅰️</span>
+                        <span class="balance-label">AlphaUSD</span>
+                        <span class="balance-value" id="balance-AlphaUSD">0.0000</span>
+                    </div>
+                    <div class="balance-item">
+                        <span class="balance-icon">🅱️</span>
+                        <span class="balance-label">BetaUSD</span>
+                        <span class="balance-value" id="balance-BetaUSD">0.0000</span>
+                    </div>
+                    <div class="balance-item">
+                        <span class="balance-icon">Θ</span>
+                        <span class="balance-label">ThetaUSD</span>
+                        <span class="balance-value" id="balance-ThetaUSD">0.0000</span>
+                    </div>
+                </div>
+
+                <!-- Swap Interface -->
+                <div class="swap-interface">
+                    <!-- From Token -->
+                    <div class="swap-section from">
+                        <div class="section-header">
+                            <span class="section-label">From</span>
+                            <span class="balance-display" onclick="setMaxAmount()">
+                                Balance: <span id="fromBalance">0.00</span>
+                            </span>
+                        </div>
+                        <div class="input-group">
+                            <input 
+                                type="number" 
+                                id="fromAmount" 
+                                class="token-input" 
+                                placeholder="0.00"
+                                value=""
+                                oninput="handleFromAmountChange()"
+                            >
+                            <div class="token-selector" id="fromTokenSelector" onclick="openTokenModal('from')">
+                                <span class="token-icon" id="fromTokenIcon">💵</span>
+                                <span class="token-symbol" id="fromTokenSymbol">pathUSD</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Swap Arrow -->
+                    <div class="swap-arrow" onclick="swapTokens()">
+                        <i class="fas fa-arrow-down"></i>
+                    </div>
+
+                    <!-- To Token -->
+                    <div class="swap-section to">
+                        <div class="section-header">
+                            <span class="section-label">To</span>
+                            <span class="balance-display">
+                                Balance: <span id="toBalance">0.00</span>
+                            </span>
+                        </div>
+                        <div class="input-group">
+                            <input 
+                                type="number" 
+                                id="toAmount" 
+                                class="token-input" 
+                                placeholder="0.00"
+                                value=""
+                                readonly
+                            >
+                            <div class="token-selector" id="toTokenSelector" onclick="openTokenModal('to')">
+                                <span class="token-icon" id="toTokenIcon">🅰️</span>
+                                <span class="token-symbol" id="toTokenSymbol">AlphaUSD</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Swap Info -->
+                    <div class="swap-info">
+                        <div class="info-row">
+                            <span class="info-label">
+                                <i class="fas fa-chart-line"></i>
+                                Rate
+                            </span>
+                            <span class="info-value" id="swapRate">1 pathUSD = 0.9999 AlphaUSD</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">
+                                <i class="fas fa-gas-pump"></i>
+                                Fee (0.01%)
+                            </span>
+                            <span class="info-value" id="feeAmount">0.0000</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">
+                                <i class="fas fa-clock"></i>
+                                Minimum Received
+                            </span>
+                            <span class="info-value" id="minReceived">0.0000</span>
+                        </div>
+                    </div>
+
+                    <!-- Swap Button -->
+                    <button class="swap-button" id="swapButton" onclick="executeSwap()">
+                        <span>Swap Tokens</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+
+                    <!-- Owner Section (Visible only to owner) -->
+                    <div class="owner-section hidden" id="ownerSection">
+                        <div class="owner-header">
+                            <i class="fas fa-crown"></i>
+                            <span>Owner Panel</span>
+                        </div>
+                        <div class="owner-content">
+                            <div class="fee-info">
+                                <span>Accumulated Fees:</span>
+                                <span class="fee-amount" id="accumulatedFees">0.00 pathUSD</span>
+                            </div>
+                            <button class="claim-fees-btn" onclick="claimFees()">
+                                <i class="fas fa-hand-holding-usd"></i>
+                                Claim Fees
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Grid -->
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🔄</div>
+                    <h3>1:1 Stable Swaps</h3>
+                    <p>Always swap at 1:1 ratio with minimal 0.01% fee</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Secure & Fast</h3>
+                    <p>Built on Tempo Testnet for fast and secure transactions</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h3>Low Fees</h3>
+                    <p>Only 0.01% fee - the lowest in the market</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Token Selection Modal -->
+    <div class="modal" id="tokenModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Select a token</h3>
+                <button class="modal-close" onclick="closeTokenModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="token-list">
+                    <!-- Tokens will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="notification" id="notification">
+        <span id="notificationMessage"></span>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+    <script src="abi.js"></script>
+    <script src="wallet.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
